@@ -1,0 +1,29 @@
+<?php
+/**
+ * Default page template (works with shortcodes/plugins such as SimplyBook).
+ *
+ * @package najdilands
+ */
+
+get_header();
+?>
+<?php while ( have_posts() ) : the_post(); ?>
+	<section class="page-hero">
+		<div class="container"><h1><?php the_title(); ?></h1></div>
+	</section>
+	<div class="container section-sm">
+		<article id="post-<?php the_ID(); ?>" <?php post_class( 'entry-content' ); ?>>
+			<?php
+			the_content();
+			wp_link_pages();
+			?>
+		</article>
+		<?php
+		if ( comments_open() || get_comments_number() ) {
+			comments_template();
+		}
+		?>
+	</div>
+<?php endwhile; ?>
+<?php
+get_footer();
